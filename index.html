@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B171D">
-<meta name="selector-build" content="ea705ff676fe546691c9a2a5d24b499347e55de46f5794962e788223497a10f6">
+<meta name="selector-build" content="ac29226ca955b392a91e65a3a44af27ff3b772f9bad24c399301ea701048d67d">
 <title>Style List — Design System Synthesizer</title>
 <meta name="description" content="Style List — Design System Synthesizer 7 ช่อง: Typography, Color, Components, Motion, Layout, Library, 3D & Render พร้อมส่งออกโค้ดและตรวจคอนทราสต์">
 <style>
@@ -221,11 +221,12 @@ body.is-resizing-panel-x .panel-resize-x { cursor: col-resize; }
 .panel-lockclear:hover { background: rgba(245, 196, 81, 0.18); }
 .panel-lockclear:focus-visible { outline-width: 2px; outline-offset: 1px; }
 /* Per-element / per-choice lock buttons */
-.field-lock { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; min-width: 28px; padding: 0; border: 1px solid var(--u-line); border-radius: 8px; background: var(--u-panel); color: var(--u-muted); cursor: pointer; transition: background-color 0.16s, border-color 0.16s, color 0.16s; }
+.field-lock { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; min-width: 28px; padding: 0; border: 1px solid var(--u-line); border-radius: 8px; background: var(--u-panel); color: var(--u-muted); cursor: pointer; opacity: 0.45; transition: background-color 0.16s, border-color 0.16s, color 0.16s, opacity 0.16s; }
 .field-lock .ico { width: 13px; height: 13px; pointer-events: none; }
-.field-lock:hover { border-color: var(--u-accent); background: var(--u-panel-2); color: var(--u-accent); }
-.field-lock[aria-pressed="true"], .field-lock.is-on { background: rgba(245, 196, 81, 0.14); border-color: var(--u-accent); color: var(--u-accent); }
-.field-lock:focus-visible { outline-width: 2px; outline-offset: 1px; }
+.field-lock:hover { border-color: var(--u-accent); background: var(--u-panel-2); color: var(--u-accent); opacity: 1; }
+.field-lock[aria-pressed="true"], .field-lock.is-on { background: rgba(245, 196, 81, 0.14); border-color: var(--u-accent); color: var(--u-accent); opacity: 1; }
+.field-lock:focus-visible { outline-width: 2px; outline-offset: 1px; opacity: 1; }
+@media (hover: none) { .field-lock { opacity: 0.72; } }
 .field-lock--head { width: 26px; height: 26px; min-width: 26px; margin-left: 0; flex: none; border-radius: 7px; }
 .field-lock--head .ico, .field-lock--row .ico { width: 12px; height: 12px; }
 .field-lock--row { width: 26px; height: 26px; min-width: 26px; border-radius: 7px; }
@@ -254,7 +255,7 @@ body.is-resizing-panel-x .panel-resize-x { cursor: col-resize; }
 .sec-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; cursor: pointer; }
 .sec-title { display: flex; align-items: center; gap: 7px; margin: 0; min-width: 0; flex: 1 1 auto; color: var(--u-text); font-size: 0.84rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; user-select: none; }
 .sec-title .sec-idx { color: var(--u-accent); font-family: var(--u-mono); font-size: 0.6rem; font-weight: 600; letter-spacing: 0.06em; flex: none; }
-.sec-note { color: var(--u-muted); font-family: var(--u-mono); font-size: 0.6rem; line-height: 1.35; text-align: right; flex: none; margin-inline-start: auto; white-space: nowrap; }
+.sec-note { color: var(--u-muted); font-family: var(--u-mono); font-size: 0.6rem; line-height: 1.35; text-align: right; flex: none; margin-inline-start: auto; white-space: nowrap; display: inline-flex; align-items: baseline; gap: 10px; }
 .sec-toggle { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: none; margin: 0; padding: 0; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--u-muted); cursor: pointer; transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease; }
 .sec-toggle:hover { color: var(--u-text); background: var(--u-surface-2); border-color: var(--u-line); }
 .sec-toggle:focus-visible { outline: 2px solid var(--u-focus); outline-offset: 2px; }
@@ -720,8 +721,7 @@ body.is-resizing-panel-x .panel-resize-x { cursor: col-resize; }
 .three-file-btn:hover { border-color: var(--u-accent); background: var(--u-panel-2); color: var(--u-accent); }
 .three-file-btn.is-busy { opacity: 0.55; pointer-events: none; }
 .three-file-btn:focus-visible { outline-width: 2px; outline-offset: 2px; }
-.three-model-chips { display: flex; gap: 5px; overflow-x: auto; overscroll-behavior-x: contain; padding-bottom: 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.three-model-chips::-webkit-scrollbar { display: none; }
+.three-model-chips { display: flex; flex-wrap: wrap; gap: 5px; overflow: visible; padding-bottom: 0; }
 .three-model-chip { flex: none; min-height: 28px; padding: 0 9px; border: 1px solid var(--u-line); border-radius: 999px; background: var(--u-bg); color: var(--u-muted); font-family: var(--u-font); font-size: 0.62rem; font-weight: 500; line-height: 1.1; white-space: nowrap; cursor: pointer; transition: border-color 0.16s, background-color 0.16s, color 0.16s; }
 .three-model-chip:hover { border-color: var(--u-line-strong); color: var(--u-text); }
 .three-model-chip.is-on { border-color: var(--u-accent); background: var(--u-accent); color: var(--u-accent-ink); font-weight: 500; }
@@ -2098,6 +2098,15 @@ span.state-sim.ds-btn--sm { min-height: 30px; }
 /* CSS fallback when WebGL is unavailable (3D mode only) */
 .pv-frame[data-three-mode="3d"] .pv-3d.is-fallback .pv-3d-stage::before { inset: 22%; border-style: solid; border-color: var(--line); box-shadow: 0 0 0 18px transparent, 0 0 0 19px var(--line-soft), 0 0 0 42px transparent, 0 0 0 43px var(--line-soft); }
 .pv-frame[data-three-mode="3d"] .pv-3d.is-fallback .pv-3d-stage::after { content: ""; position: absolute; inset-inline-start: 50%; top: 50%; width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--accent); transform: translate(-50%, -50%); box-shadow: 0 0 0 10px color-mix(in oklab, var(--accent) 24%, transparent), 0 0 0 20px color-mix(in oklab, var(--accent) 10%, transparent); }
+
+/* Frameless 3D (ลอยอิสระ): float free — no box/clip/border/bg/radius/shadow/rotate/ring/chips */
+.pv-frame[data-three-frame="none"] .pv-3d-stage { overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; }
+.pv-frame[data-three-frame="none"] .pv-3d-stage::before,
+.pv-frame[data-three-frame="none"] .pv-3d-stage::after { display: none !important; }
+.pv-frame[data-three-frame="none"] .pv-3d-tag,
+.pv-frame[data-three-frame="none"] .pv-3d-stat { display: none !important; }
+.pv-frame[data-three-frame="none"] .pv-2d-art { overflow: visible; background-image: none; }
+.pv-frame[data-three-frame="none"] .pv-2d-art::before { display: none; }
 
 /* Social proof variants */
 .pv-proof-stats, .pv-proof-logos, .pv-proof-quote { display: none; }
@@ -7202,6 +7211,7 @@ const ICONS = {
   arrowLeft: '<path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>',
   play: '<path d="M8 5v14l10-7L8 5Z"/>',
   pause: '<path d="M8 5v14M16 5v14"/>',
+  eyeOff: '<path d="M10.7 5.1A11.5 11.5 0 0 1 12 5c7 0 10 7 10 7a15.6 15.6 0 0 1-3.8 4.2"/><path d="M6.5 6.6C3.3 8.3 2 12 2 12s3 7 10 7a10 10 0 0 0 5.4-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/>',
   arrowRight: '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
   zip: '<path d="M4 4h16v16H4z"/><path d="M10 4v4h4V4M10 8v4h4V8M10 12v4h4v-4"/>',
@@ -20050,7 +20060,7 @@ function compPanelBody() {
     </div>
   </section>
   <section class="p-sec">
-    <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">B</span>รูปทรงและความลึก</h3><span class="sec-note" id="compNote">${DEPTH_LABELS[s.depth] || s.depth} · ${SHAPE_LABELS[shape] || shape}</span></div>
+    <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">B</span>รูปทรงและความลึก</h3><span class="sec-note" id="compNote"><span>${escapeHtml(DEPTH_LABELS[s.depth] || s.depth)}</span><span>${escapeHtml(SHAPE_LABELS[shape] || shape)}</span></span></div>
     ${rangeHTML('comp.radius', 'ความมนของมุม', { fmt: 'px0' })}
     ${rangeHTML('comp.border', 'ความหนาขอบ', { fmt: 'px1' })}
     <span class="field-label" id="compDepthLabel">ระดับเงา</span>
@@ -20611,10 +20621,10 @@ function threeModelsHostHTML() {
     const selected = state.three.place.includes(slot);
     const cur = (state.three.models && state.three.models[slot]) || THREE_MODEL_DEFAULT[slot];
     return `<div class="three-model-row${selected ? '' : ' is-idle'}" data-three-slot-row="${slot}">
-        <div class="three-model-row-head"><span class="three-model-slot">${THREE_SLOT_LABELS[slot]}</span><span class="three-model-current" data-three-current="${slot}">${escapeHtml(threeModelName(cur))}</span>
-          <button class="three-file-btn" type="button" data-three-upload="${slot}" title="นำเข้าไฟล์ 3D สำหรับ ${THREE_SLOT_LABELS[slot]} (GLB / GLTF / OBJ / STL / PLY)" aria-label="นำเข้าไฟล์ 3D สำหรับ ${THREE_SLOT_LABELS[slot]}">${icon('upload')}<span>ไฟล์</span></button>
+        <div class="three-model-row-head"><span class="three-model-current" data-three-current="${slot}">${escapeHtml(threeModelName(cur))}</span>
+          <button class="three-file-btn" type="button" data-three-upload="${slot}" title="นำเข้าไฟล์ 3D (GLB / GLTF / OBJ / STL / PLY)" aria-label="อัปโหลดไฟล์ 3D">${icon('upload')}<span>อัปโหลด</span></button>
         </div>
-        <div class="three-model-chips" role="radiogroup" aria-label="แบบ 3D สำหรับ ${THREE_SLOT_LABELS[slot]}">${threeModelChipHTML(slot)}</div>
+        <div class="three-model-chips" role="radiogroup" aria-label="เลือกแบบ 3D">${threeModelChipHTML(slot)}</div>
       </div>`;
   }).join('');
   const fileList = files.length ? `<div class="three-files">${files.map(f => `<span class="three-file-item" title="${escapeHtml(f.name)} · ${String(f.format).toUpperCase()}${f.size ? ' · ' + Math.max(1, Math.round(f.size / 1024)) + ' KB' : ''}"><b>${escapeHtml(f.name.slice(0, 26))}</b><i>${escapeHtml(String(f.format).toUpperCase())}</i><button type="button" class="three-file-del" data-three-file-del="${escapeHtml(f.id)}" aria-label="ลบไฟล์ ${escapeHtml(f.name)}" title="ลบไฟล์นี้ออกจากรายการ">×</button></span>`).join('')}</div>` : '';
@@ -20639,7 +20649,8 @@ function threePanelBody() {
   const t = state.three;
   const atHero = _threePlaces(t.place).length > 0;
   const frame = t.frame === 'card' ? 'card' : 'none';
-  const card = (id, label, ico) => `<button class="three-mode-card${t.dim === id ? ' is-active' : ''}" type="button" role="radio" aria-checked="${t.dim === id}" data-three-dim="${id}">
+  const off = !atHero;
+  const sceneCard = (id, label, ico, on, attrs) => `<button class="three-mode-card${on ? ' is-active' : ''}" type="button" role="radio" aria-checked="${on}" ${attrs}>
     <span class="three-mode-ico">${icon(ico)}</span>
     <span class="three-mode-copy"><strong>${label}</strong></span>
     <span class="three-mode-check" aria-hidden="true">${icon('check')}</span>
@@ -20647,21 +20658,21 @@ function threePanelBody() {
   return `
   <section class="p-sec">
     <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">A</span>ฉาก 3D</h3></div>
-    ${switchHTML('sw-three-on', 'three.place.hero', 'ฉาก 3D ที่ Hero', atHero)}
-    <div class="three-mode-cards" role="radiogroup" aria-label="โหมดภาพ 2D หรือ 3D">
-      ${card('2d', '2D Vector', 'frame')}
-      ${card('3d', '3D Live', 'cube')}
+    <div class="three-mode-cards" role="radiogroup" aria-label="โหมดฉาก 3D ที่ Hero">
+      ${sceneCard('off', 'ปิด', 'eyeOff', off, 'data-three-scene="off"')}
+      ${sceneCard('2d', '2D Vector', 'frame', !off && t.dim === '2d', 'data-three-dim="2d"')}
+      ${sceneCard('3d', '3D Live', 'cube', !off && t.dim === '3d', 'data-three-dim="3d"')}
     </div>
   </section>
   <section class="p-sec">
-    <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">B</span>แบบ 3D</h3><span class="sec-note">${THREE_MODELS.length} แบบ${threeAllFiles().length ? ' + ' + threeAllFiles().length + ' ไฟล์' : ''}</span></div>
+    <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">B</span>แบบ 3D</h3></div>
     <div class="three-models" id="threeModels"><div id="threeModelsHost">${threeModelsHostHTML()}</div>
       <input type="file" id="threeFileInput" accept="${THREE_FILE_ACCEPT}" hidden>
     </div>
   </section>
   <section class="p-sec">
     <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">C</span>วัสดุ</h3></div>
-    ${segHTML('three.look', t.look, [['hybrid', 'Hybrid'], ['vector', 'Vector'], ['solid', 'Solid']].map(o => ({ value: o[0], label: o[1] })), { label: 'วัสดุ 3D' })}
+    ${segHTML('three.look', t.look, [['hybrid', 'ผสม'], ['vector', 'เวกเตอร์'], ['solid', 'ทึบ']].map(o => ({ value: o[0], label: o[1] })), { label: 'วัสดุ 3D' })}
   </section>
   <section class="p-sec">
     <div class="sec-head"><h3 class="sec-title"><span class="sec-idx">D</span>กรอบฉาก</h3></div>
@@ -20733,7 +20744,7 @@ function fmtRangeValue(path, rangeEl) {
   switch (f) {
     case 'px1': return v.toFixed(1) + 'px';
     case 'px0': return Math.round(v) + 'px';
-    case 'ratio': return v.toFixed(3) + ' · ' + ratioName(v);
+    case 'ratio': return v.toFixed(3) + '  ' + ratioName(v);
     case 'em': return (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(3) + 'em';
     case 'deg': return Math.round(v) + '°';
     case 'num3': return v.toFixed(3);
@@ -20860,7 +20871,8 @@ function syncSegments() {
     btn.tabIndex = on ? 0 : -1;
   });
   $qa('.three-mode-card', el.panel).forEach(card => {
-    const on = state.three.dim === card.dataset.threeDim;
+    const atHero = _threePlaces(state.three.place).length > 0;
+    const on = card.dataset.threeScene === 'off' ? !atHero : (atHero && state.three.dim === card.dataset.threeDim);
     card.classList.toggle('is-active', on);
     card.setAttribute('aria-checked', String(on));
   });
@@ -20962,7 +20974,7 @@ function refreshDynamic() {
   if ($id('paletteInputPreview')) renderPaletteInputPreview();
 
   // Component readouts
-  const cn = $id('compNote'); if (cn) cn.textContent = `${DEPTH_LABELS[pv.comp.depth]} · ${pv.comp.rMd}px`;
+  const cn = $id('compNote'); if (cn) cn.innerHTML = `<span>${escapeHtml(DEPTH_LABELS[pv.comp.depth] || '')}</span><span>${pv.comp.rMd}px</span>`;
 
   // Motion readout
   const motionCard = $id('motionCard');
@@ -20975,7 +20987,7 @@ function refreshDynamic() {
 
   // Layout readouts
   const lo = $id('layoutReadout');
-  if (lo) lo.textContent = `${pv.layout.maxWidth}px · ${pv.layout.cols} คอลัมน์`;
+  if (lo) lo.innerHTML = `<span>${pv.layout.maxWidth}px</span><span>${pv.layout.cols} คอลัมน์</span>`;
   const spaceTable = $id('spaceTable');
   if (spaceTable) {
     const max = pv.spacing.rows[pv.spacing.rows.length - 1].px || 1;
@@ -21322,6 +21334,15 @@ function threeActiveSlots(b) { return _threePlaces(state.three.place); }
 const THREE_TAGS_3D = { hero: 'THREE.JS · LIVE' };
 function threeDimMode() { return state.three.dim === '2d' ? '2d' : '3d'; }
 function threeLookMode() { return state.three.look || 'hybrid'; }
+function threeFrameMode() { return (state.three && state.three.frame === 'card') ? 'card' : 'none'; }
+/* Camera framing: card keeps the tighter hero framing; none (ลอยอิสระ) zooms out
+   so the whole model + orbit rings fit with visible margin and nothing is clipped. */
+function threeCameraZ(frame) { return (frame || threeFrameMode()) === 'card' ? 5.85 : 7.6; }
+function syncThreeCameraFrame(t) {
+  if (!t || t === false || !t.camera) return;
+  t.camera.position.z = threeCameraZ();
+  t.camera.lookAt(0, 0, 0);
+}
 /* Interaction is always Auto: pointer tilt is always on; gyro is added where the
    device offers it (touch / coarse pointers with DeviceOrientation). */
 function threeInputNeedsGyro() {
@@ -22104,7 +22125,7 @@ function initThree() {
     const rim = new THREE.DirectionalLight(0xffffff, 0.45); rim.position.set(-4, -2.5, 4.5);
     const fill = new THREE.DirectionalLight(0xffffff, 0.35); fill.position.set(0, 3.2, 1.5);
     scene.add(amb, key, rim, fill);
-    const camera = new THREE.PerspectiveCamera(38, THREE_CANVAS_W / THREE_CANVAS_H, 0.1, 60); camera.position.set(0, 0, 5.85);
+    const camera = new THREE.PerspectiveCamera(38, THREE_CANVAS_W / THREE_CANVAS_H, 0.1, 60); camera.position.set(0, 0, threeCameraZ());
     const stages = {}, mirrors = {};
     $qa('.pv-3d[data-three-mount]', el.pvFrame).forEach(w => {
       const slot = w.dataset.threeMount || 'hero';
@@ -22341,8 +22362,10 @@ function syncThree(pv, forceBuild) {
   t.sig = t.slots.join(' ') + '|' + t.slots.map(s => t.views[s].key).join(',');
   updateThreeTags('3d', false);
   if (ui.exportOpen) { t.slots = []; return; }
+  syncThreeCameraFrame(t);
   const pal = pv && pv.pal;
-  const renderSig = [t.sig, t3.look || 'hybrid', t3.input || 'tilt',
+  const frameMode = threeFrameMode();
+  const renderSig = [t.sig, t3.look || 'hybrid', t3.input || 'tilt', frameMode,
     pal && pal.accent ? pal.accent.rgbInt.join('.') : '', pal && pal.accent2 ? pal.accent2.rgbInt.join('.') : '',
     pal && pal.ink ? pal.ink.rgbInt.join('.') : ''].join('|');
   if (t.renderSig !== renderSig || effReduced()) {
@@ -24339,6 +24362,12 @@ function decorateLockControls() {
     const line = document.createElement('div'); line.className = 'mode-row';
     card.parentNode.insertBefore(line, card); line.appendChild(card); line.appendChild(btn);
   });
+  $qa('.three-mode-card[data-three-scene="off"]', el.panel).forEach(card => {
+    card.dataset.lockScope = 'three.place.hero';
+    const btn = lockButtonNode(['three.place.hero'], 'ฉาก 3D ที่ Hero'); btn.classList.add('field-lock--row');
+    const line = document.createElement('div'); line.className = 'three-mode-row';
+    card.parentNode.insertBefore(line, card); line.appendChild(card); line.appendChild(btn);
+  });
   $qa('.three-mode-card[data-three-dim]', el.panel).forEach(card => {
     card.dataset.lockScope = 'three.dim';
     const btn = lockButtonNode(['three.dim'], 'โหมดภาพ 2D / 3D'); btn.classList.add('field-lock--row');
@@ -24369,6 +24398,8 @@ function lockTargetForEvent(target) {
   }
   const modeCard = target.closest('.mode-card[data-scrolly-mode]');
   if (modeCard) return { node: modeCard, paths: ['motion.scrolly'], kind: 'scrolly', value: modeCard.dataset.scrollyMode };
+  const sceneOff = target.closest('.three-mode-card[data-three-scene="off"]');
+  if (sceneOff) return { node: sceneOff, paths: ['three.place.hero'], kind: 'three-scene-off', value: 'off' };
   const dimCard = target.closest('.three-mode-card[data-three-dim]');
   if (dimCard) return { node: dimCard, paths: ['three.dim'], kind: 'three-dim', value: dimCard.dataset.threeDim };
   const scope = target.closest('[data-lock-scope]');
@@ -24457,10 +24488,22 @@ function applyLongPressLock(hit) {
     showLockToast(paths, true);
     return;
   }
+  if (hit.kind === 'three-scene-off') {
+    const same = !_threePlaces(state.three.place).length;
+    if (allOn && same) { setFieldLock(paths, false); return; }
+    state.three.place = [];
+    afterControlChange(true);
+    setFieldLock(paths, true, { silent: true });
+    showLockToast(paths, true);
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(() => { if (typeof updateDecor === 'function') updateDecor(); if (typeof handlePreviewScroll === 'function') handlePreviewScroll(); });
+    return;
+  }
   if (hit.kind === 'three-dim') {
-    const same = state.three.dim === hit.value;
+    const atHero = _threePlaces(state.three.place).length > 0;
+    const same = atHero && state.three.dim === hit.value;
     if (allOn && same) { setFieldLock(paths, false); return; }
     state.three.dim = hit.value;
+    state.three.place = ['hero'];
     afterControlChange(true);
     setFieldLock(paths, true, { silent: true });
     showLockToast(paths, true);
@@ -24549,6 +24592,7 @@ function syncFieldLocks(force) {
     btn.classList.toggle('is-locked-choice', on);
   });
   $qa('.mode-card[data-scrolly-mode]', el.panel).forEach(card => card.classList.toggle('is-locked-choice', fieldLocked('motion.scrolly') && state.motion.scrolly === card.dataset.scrollyMode));
+  $qa('.three-mode-card[data-three-scene="off"]', el.panel).forEach(card => card.classList.toggle('is-locked-choice', fieldLocked('three.place.hero') && !_threePlaces(state.three.place).length));
   $qa('.three-mode-card[data-three-dim]', el.panel).forEach(card => card.classList.toggle('is-locked-choice', fieldLocked('three.dim') && state.three.dim === card.dataset.threeDim));
   $qa('.preset-card[data-preset="type"]', el.panel).forEach(card => card.classList.toggle('is-locked-choice', fieldLocked('type.preset') && card.dataset.presetId === state.type.preset));
   {
@@ -24975,13 +25019,29 @@ function bindPanelEvents() {
     }
     const fileDelBtn = e.target.closest('[data-three-file-del]');
     if (fileDelBtn) { removeThreeFile(fileDelBtn.dataset.threeFileDel); return; }
+    const sceneOff = e.target.closest('[data-three-scene="off"]');
+    if (sceneOff) {
+      if (_threePlaces(state.three.place).length) {
+        state.three.place = [];
+        afterControlChange(true); kickSprings(); hapticTap('selection');
+        requestAnimationFrame(() => { handlePreviewScroll(); });
+        if (typeof autoScrollPreviewForPath === 'function') autoScrollPreviewForPath('three.place.hero');
+      }
+      return;
+    }
     const dimCard = e.target.closest('[data-three-dim]');
     if (dimCard) {
       const v = dimCard.dataset.threeDim;
-      if ((v === '2d' || v === '3d') && state.three.dim !== v) {
-        state.three.dim = v; afterControlChange(true); kickSprings(); hapticTap('selection');
-        requestAnimationFrame(() => { handlePreviewScroll(); });
-        if (typeof autoScrollPreviewForPath === 'function') autoScrollPreviewForPath('three.dim');
+      if (v === '2d' || v === '3d') {
+        const wasOff = !_threePlaces(state.three.place).length;
+        const changed = state.three.dim !== v || wasOff;
+        if (changed) {
+          state.three.dim = v;
+          state.three.place = ['hero'];
+          afterControlChange(true); kickSprings(); hapticTap('selection');
+          requestAnimationFrame(() => { handlePreviewScroll(); });
+          if (typeof autoScrollPreviewForPath === 'function') autoScrollPreviewForPath('three.dim');
+        }
       }
       return;
     }
